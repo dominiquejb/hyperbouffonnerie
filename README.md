@@ -14,6 +14,8 @@ A tiny soundboard for Windows 11. Press a trigger key, then a sound's key, and t
 
 Get `hyperbouffonnerie.exe` from the [latest release](https://github.com/dominiquejb/hyperbouffonnerie/releases/latest). There is no installer: put it in any folder, follow the [setup](#setup) once, and run it.
 
+Made for 64-bit (x64) Windows 11. Windows 10 and ARM PCs are untested.
+
 The app is not code-signed, so Windows may say it protected your PC. If you trust the download, choose **More info** > **Run anyway**.
 
 ## How it works
