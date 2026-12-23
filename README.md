@@ -6,9 +6,15 @@
 
 A tiny soundboard for Windows 11. Press a trigger key, then a sound's key, and the sound plays in your headphones **and** through your microphone in games and voice chat.
 
-- **Small:** one `.exe` of about 300 KB, using a few MB of memory and practically no CPU while idle
+- **Small:** one `.exe` of about 400 KB, using a few MB of memory and practically no CPU while idle
 - **Native:** Rust and Windows' own controls, with Microsoft's [`windows`](https://crates.io/crates/windows) crate as the only dependency
 - **Push-to-talk friendly:** a configurable delay gives you time to hold your talk key
+
+## Download
+
+Get `hyperbouffonnerie.exe` from the [latest release](https://github.com/dominiquejb/hyperbouffonnerie/releases/latest). There is no installer: put it in any folder, follow the [setup](#setup) once, and run it.
+
+The app is not code-signed, so Windows may say it protected your PC. If you trust the download, choose **More info** > **Run anyway**.
 
 ## How it works
 

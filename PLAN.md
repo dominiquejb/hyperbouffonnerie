@@ -66,7 +66,7 @@ flowchart LR
 
 | | |
 |---|---|
-| Program size | 300 KB |
+| Program size | 400 KB |
 | Private memory, in the tray | 3 to 4 MB |
 | CPU while idle | Too low to measure |
 | Playback start | Within about 1 ms of the delay ending |
