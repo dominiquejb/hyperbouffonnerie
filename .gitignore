@@ -1,0 +1,23 @@
+# Build output
+target/
+
+# Debug symbols
+*.pdb
+
+# rustfmt backups
+**/*.rs.bk
+
+# cargo-mutants output
+**/mutants.out*/
+
+# Editor and OS files
+.idea/
+.vs/
+.vscode/
+Thumbs.db
+Desktop.ini
+
+# Local Claude Code settings
+.claude/settings.local.json
+
+# Cargo.lock is committed on purpose: this is an application, not a library.
