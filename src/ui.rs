@@ -255,6 +255,14 @@ impl App {
             if !old.is_invalid() {
                 let _ = DeleteObject(old.into());
             }
+            for (kind, metric) in [(ICON_BIG, SM_CXICON), (ICON_SMALL, SM_CXSMICON)] {
+                if let Ok(icon) = load_icon(GetSystemMetricsForDpi(metric, dpi)) {
+                    let old = send(self.hwnd, WM_SETICON, kind as usize, icon.0 as isize);
+                    if old != 0 {
+                        let _ = DestroyIcon(HICON(old as *mut c_void));
+                    }
+                }
+            }
         }
     }
 
@@ -1028,6 +1036,14 @@ fn set_autostart(on: bool) {
     }
 }
 
+/// The app's icon at a size in pixels.
+fn load_icon(size: i32) -> windows::core::Result<HICON> {
+    unsafe {
+        let instance: HINSTANCE = GetModuleHandleW(None)?.into();
+        LoadImageW(Some(instance), PCWSTR(1 as *const u16), IMAGE_ICON, size, size, LR_DEFAULTCOLOR).map(|h| HICON(h.0))
+    }
+}
+
 pub fn run(cfg: Config, path: PathBuf, start_hidden: bool) -> windows::core::Result<()> {
     unsafe {
         CoInitializeEx(None, COINIT_APARTMENTTHREADED).ok()?;
@@ -1038,11 +1054,7 @@ pub fn run(cfg: Config, path: PathBuf, start_hidden: bool) -> windows::core::Res
         let _ = InitCommonControlsEx(&controls);
 
         let instance: HINSTANCE = GetModuleHandleW(None)?.into();
-        let icon = |metric| {
-            let size = GetSystemMetrics(metric);
-            LoadImageW(Some(instance), PCWSTR(1 as *const u16), IMAGE_ICON, size, size, LR_DEFAULTCOLOR).map(|h| HICON(h.0))
-        };
-        let (large, small) = (icon(SM_CXICON)?, icon(SM_CXSMICON)?);
+        let (large, small) = (load_icon(GetSystemMetrics(SM_CXICON))?, load_icon(GetSystemMetrics(SM_CXSMICON))?);
         let class = WNDCLASSEXW {
             cbSize: size_of::<WNDCLASSEXW>() as u32,
             lpfnWndProc: Some(wndproc),
